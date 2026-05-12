@@ -1,35 +1,69 @@
-use borsh::{BorshDeserialize, BorshSerialize};
-use crosstown_bus::{CrosstownBus, MessageHandler, HandleError};
-#[derive(Debug, Clone, BorshDeserialize, BorshSerialize)]
+use borsh::{BorshSerialize};
+use lapin::{options::*, types::FieldTable, BasicProperties, Connection, ConnectionProperties};
+
+#[derive(Debug, Clone, BorshSerialize)]
 pub struct UserCreatedEventMessage {
-pub user_id: String,
-pub user_name: String
+    pub user_id: String,
+    pub user_name: String,
 }
 
-pub struct UserCreatedHandler;
-impl MessageHandler<UserCreatedEventMessage> for UserCreatedHandler {
-fn handle(&self, message: Box<UserCreatedEventMessage>) -> Result<(),
-HandleError> {
-println!("Message received on handler 1: {:?}", message);
-Ok(())
-}
+#[tokio::main]
+async fn main() {
+    // 1. Koneksi ke RabbitMQ
+    let addr = "amqp://guest:guest@localhost:5672";
+    let conn = Connection::connect(addr, ConnectionProperties::default())
+        .await
+        .unwrap();
 
-fn get_handler_action(&self) -> String {
-        "UserCreated".to_string()
+    let channel = conn.create_channel().await.unwrap();
+
+    // 2. Deklarasi Queue (Pastikan namanya sama dengan subscriber)
+    channel
+        .queue_declare(
+            "user_created",
+            QueueDeclareOptions {
+                durable: false,
+                auto_delete: false,
+                ..Default::default()
+            },
+            FieldTable::default(),
+        )
+        .await
+        .unwrap();
+
+    // 3. Daftar pesan yang akan dikirim
+    let messages = vec![
+        ("1", "2406401792-Amir"),
+        ("2", "2406401792-Budi"),
+        ("3", "2406401792-Cica"),
+        ("4", "2406401792-Dira"),
+        ("5", "2406401792-Emir"),
+    ];
+
+    for (id, name) in messages {
+        let event = UserCreatedEventMessage {
+            user_id: id.to_owned(),
+            user_name: name.to_owned(),
+        };
+
+        // Serialisasi data menggunakan Borsh ke format Vec<u8>
+        let payload = event.try_to_vec().unwrap();
+
+        // 4. Publish pesan ke queue
+        channel
+            .basic_publish(
+                "",             // exchange
+                "user_created", // routing key / queue name
+                BasicPublishOptions::default(),
+                &payload,
+                BasicProperties::default(),
+            )
+            .await
+            .unwrap();
+
+        println!(" [x] Sent: {:?}", event);
     }
-}
-fn main() {
-let mut p =
-CrosstownBus::new_queue_publisher("amqp://guest:guest@localhost:5672".to_owned(
-)).unwrap();
-_ = p.publish_event("user_created".to_owned(), UserCreatedEventMessage {
-user_id: "1".to_owned(), user_name: "2406401792-Amir".to_owned() });
-_ = p.publish_event("user_created".to_owned(), UserCreatedEventMessage {
-user_id: "2".to_owned(), user_name: "2406401792-Budi".to_owned() });
-_ = p.publish_event("user_created".to_owned(), UserCreatedEventMessage {
-user_id: "3".to_owned(), user_name: "2406401792-Cica".to_owned() });
-_ = p.publish_event("user_created".to_owned(), UserCreatedEventMessage {
-user_id: "4".to_owned(), user_name: "2406401792-Dira".to_owned() });
-_ = p.publish_event("user_created".to_owned(), UserCreatedEventMessage {
-user_id: "5".to_owned(), user_name: "2406401792-Emir".to_owned() });
+
+    // Menutup koneksi
+    conn.close(0, "").await.unwrap();
 }

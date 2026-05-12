@@ -1,0 +1,12 @@
+/mnt/c/Users/seanm/module9/publisher/target/debug/deps/ahash-981d1bc670bb6fd0.d: /home/seanm/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/ahash-0.7.8/src/lib.rs /home/seanm/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/ahash-0.7.8/src/convert.rs /home/seanm/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/ahash-0.7.8/src/fallback_hash.rs /home/seanm/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/ahash-0.7.8/src/operations.rs /home/seanm/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/ahash-0.7.8/src/random_state.rs /home/seanm/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/ahash-0.7.8/src/specialize.rs
+
+/mnt/c/Users/seanm/module9/publisher/target/debug/deps/libahash-981d1bc670bb6fd0.rlib: /home/seanm/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/ahash-0.7.8/src/lib.rs /home/seanm/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/ahash-0.7.8/src/convert.rs /home/seanm/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/ahash-0.7.8/src/fallback_hash.rs /home/seanm/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/ahash-0.7.8/src/operations.rs /home/seanm/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/ahash-0.7.8/src/random_state.rs /home/seanm/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/ahash-0.7.8/src/specialize.rs
+
+/mnt/c/Users/seanm/module9/publisher/target/debug/deps/libahash-981d1bc670bb6fd0.rmeta: /home/seanm/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/ahash-0.7.8/src/lib.rs /home/seanm/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/ahash-0.7.8/src/convert.rs /home/seanm/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/ahash-0.7.8/src/fallback_hash.rs /home/seanm/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/ahash-0.7.8/src/operations.rs /home/seanm/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/ahash-0.7.8/src/random_state.rs /home/seanm/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/ahash-0.7.8/src/specialize.rs
+
+/home/seanm/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/ahash-0.7.8/src/lib.rs:
+/home/seanm/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/ahash-0.7.8/src/convert.rs:
+/home/seanm/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/ahash-0.7.8/src/fallback_hash.rs:
+/home/seanm/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/ahash-0.7.8/src/operations.rs:
+/home/seanm/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/ahash-0.7.8/src/random_state.rs:
+/home/seanm/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/ahash-0.7.8/src/specialize.rs:

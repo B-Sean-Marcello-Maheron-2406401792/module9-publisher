@@ -7,3 +7,5 @@ b. Apa arti dari URL amqp://guest:guest@localhost:5672 yang sama dengan program 
 Kesamaan URL tersebut menunjukkan bahwa kedua program, baik publisher maupun subscriber, terhubung ke infrastruktur message broker yang sama agar dapat saling berkomunikasi. Dalam arsitektur event-driven, publisher memerlukan alamat tersebut untuk mengetahui ke mana harus mengirimkan pesan, sementara subscriber menggunakannya untuk mengetahui dari mana harus mengambil atau mendengarkan pesan . Karena keduanya menggunakan alamat localhost dengan port 5672, hal ini menandakan bahwa kedua program tersebut beroperasi sebagai satu ekosistem yang terhubung melalui perantara atau broker yang sama yang berjalan di mesin lokal. 
 
 ![img.png](img.png)
+
+![img_2.png](img_2.png)
