@@ -9,3 +9,17 @@ Kesamaan URL tersebut menunjukkan bahwa kedua program, baik publisher maupun sub
 ![img.png](img.png)
 
 ![img_2.png](img_2.png)
+
+Pada tangkapan layar di atas, terjadi proses **Event-Driven Communication** sebagai berikut:
+1. **Publisher** dijalankan dan berhasil membuat koneksi ke RabbitMQ server di `localhost:5672`.
+2. Publisher mengirimkan (**Publish**) 5 buah event `UserCreatedEventMessage` ke antrean (*queue*) bernama `user_created`.
+3. Data yang dikirim diserialisasi menggunakan format **Borsh** untuk memastikan efisiensi payload.
+4. **Subscriber** yang sedang dalam posisi *listening*, secara otomatis mendeteksi adanya pesan baru di dalam queue.
+5. Subscriber mengonsumsi (**Consume**) pesan tersebut, melakukan deserialisasi, dan mencetak datanya ke konsol dengan **Sean's Computer [2406401792]**.
+
+![img_1.png](img_1.png)
+
+Lonjakan (spike) pada grafik di atas merepresentasikan aktivitas pengiriman pesan dari **Publisher** ke **Message Broker**.
+* **Penyebab Spike:** Setiap kali perintah `cargo run` dijalankan pada Publisher, 5 event dikirimkan secara instan ke RabbitMQ. Hal ini menyebabkan kenaikan mendadak pada laju pesan masuk (*incoming rate*).
+* **Korelasi:** Jika Publisher dijalankan berulang kali dalam waktu singkat, grafik akan menunjukkan beberapa puncak (spike) yang berdekatan.
+* **Proses Konsumsi:** Setelah pesan diterima oleh broker, Subscriber akan langsung mengambilnya (jika aktif), sehingga grafik akan turun kembali ke angka nol setelah semua pesan berhasil diproses.
